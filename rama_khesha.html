@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rama Khesha | Computer & Network Engineering</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+            dark: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #e2e8f0;
+      scroll-behavior: smooth;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0c4a6e 100%);
+    }
+
+    .card-glass {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: linear-gradient(90deg, #7dd3fc, #0ea5e9);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .skill-icon {
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover .skill-icon {
+      transform: scale(1.2);
+    }
+
+    .hexagon {
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .typewriter {
+      overflow: hidden;
+      border-right: .15em solid #0ea5e9;
+      white-space: nowrap;
+      animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0
+      }
+
+      to {
+        width: 100%
+      }
+    }
+
+    @keyframes blink-caret {
+
+      from,
+      to {
+        border-color: transparent
+      }
+
+      50% {
+        border-color: #0ea5e9
+      }
+    }
+
+    /* Mobile menu styles */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 40;
+      padding: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      padding: 1rem;
+      color: #e2e8f0;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .mobile-nav-link:hover {
+      background: rgba(14, 165, 233, 0.1);
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 w-full z-50 p-6 backdrop-blur-md bg-dark-900/80 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="#" class="text-xl font-bold text-gradient flex items-center">
+        <div class="w-8 h-8 gradient-bg rounded-lg mr-2 flex items-center justify-center">
+          <i class="fas fa-network-wired text-white"></i>
+        </div>
+        Rama Khesha
+      </a>
+      <div class="hidden md:flex space-x-8">
+        <a href="#about" class="nav-link text-gray-300 hover:text-white transition-colors">About</a>
+        <a href="#skills" class="nav-link text-gray-300 hover:text-white transition-colors">Skills</a>
+        <a href="#experience" class="nav-link text-gray-300 hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="nav-link text-gray-300 hover:text-white transition-colors">Projects</a>
+        <a href="#contact" class="nav-link text-gray-300 hover:text-white transition-colors">Contact</a>
+        <a href="index.html" class="nav-link text-gray-300 hover:text-white transition-colors">GROUP</a>
+      </div>
+      <button id="mobile-menu-button" class="md:hidden text-gray-300">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#skills" class="mobile-nav-link">Skills</a>
+    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#projects" class="mobile-nav-link">Projects</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <a href="index.html" class="mobile-nav-link">GROUP</a>
+  </div>
+
+  <header class="min-h-screen flex items-center justify-center pt-20 px-6 md:px-12 relative overflow-hidden">
+    <div class="absolute top-20 right-10 w-64 h-64 gradient-bg rounded-full opacity-10 animate-float"></div>
+    <div class="absolute bottom-10 left-10 w-48 h-48 gradient-bg rounded-full opacity-10 animate-float"
+      style="animation-delay: 2s;"></div>
+
+    <div class="max-w-4xl mx-auto text-center z-10">
+      <div class="w-40 h-40 mx-auto mb-8 relative">
+        <div class="absolute inset-0 gradient-bg rounded-full animate-pulse-slow"></div>
+        <img class="w-40 h-40 rounded-full mx-auto border-4 border-dark-800 shadow-xl relative z-10"
+          src="https://i.pinimg.com/736x/ff/43/29/ff43297926edee2b3a059e3e59dd1bd9.jpg" alt="Rama Khesa">
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-white">
+        Rama Khesha
+      </h1>
+      <div class="typewriter text-xl sm:text-2xl md:text-3xl font-medium mb-8 text-gradient">
+        Computer & Network Engineering
+      </div>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#projects"
+          class="px-6 py-3 text-lg font-semibold rounded-full gradient-bg text-white shadow-lg transform transition-transform hover:scale-105 flex items-center justify-center gap-2">
+          <i class="fas fa-laptop-code"></i> View My Work
+        </a>
+        <a href="#contact"
+          class="px-6 py-3 text-lg font-semibold rounded-full bg-dark-800 text-white border border-gray-700 shadow-lg transform transition-transform hover:scale-105 flex items-center justify-center gap-2">
+          <i class="fas fa-envelope"></i> Contact Me
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-6 md:px-12 bg-dark-800">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center text-gradient">
+        About Me
+      </h2>
+      <div class="flex flex-col md:flex-row items-center gap-10">
+        <div class="w-full md:w-2/5">
+          <div class="relative">
+            <div class="absolute -inset-4 gradient-bg rounded-xl opacity-20 rotate-3"></div>
+            <img class="relative rounded-xl shadow-2xl z-10"
+              src="https://i.pinimg.com/736x/10/ee/98/10ee98130fcb4261135dce02f701518a.jpg" alt="Network Engineering">
+          </div>
+        </div>
+        <div class="w-full md:w-3/5">
+          <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+            Saya adalah siswa Sekolah Menengah Kejuruan dalam Teknik Komputer dan Jaringan (TKJ) yang membangun dan
+            memelihara infrastruktur jaringan yang baik.
+            Studi saya telah memberikan saya dasar yang kuat dalam perangkat keras dan perangkat lunak, dengan fokus
+            khusus pada konfigurasi jaringan, manajemen server,
+            dan pemecahan masalah sistem.
+          </p>
+          <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+            I continuously learn and seek new challenges to apply my skills.
+            My goal is to become a network security expert and contribute to building a secure and efficient digital
+            infrastructure.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mt-8">
+            <div class="flex items-center">
+              <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center mr-3">
+                <i class="fas fa-graduation-cap text-white"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-400">Education</p>
+                <p class="text-white">SMK AN-NURMANIYAH</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-6 md:px-12 bg-dark-900">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-gradient">
+        Technical Skills
+      </h2>
+      <p class="text-lg text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+        I've developed a diverse skill set focused on network infrastructure and system administration
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div class="skill-card card-glass p-6 rounded-xl text-center transition-transform hover:scale-105">
+          <div class="w-16 h-16 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center">
+            <i class="fas fa-wifi text-2xl text-white skill-icon"></i>
+          </div>
+          <p class="font-medium text-white">Network Configuration</p>
+        </div>
+
+        <div class="skill-card card-glass p-6 rounded-xl text-center transition-transform hover:scale-105">
+          <div class="w-16 h-16 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center">
+            <i class="fab fa-linux text-2xl text-white skill-icon"></i>
+          </div>
+          <p class="font-medium text-white">Linux Administration</p>
+        </div>
+
+        <div class="skill-card card-glass p-6 rounded-xl text-center transition-transform hover:scale-105">
+          <div class="w-16 h-16 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center">
+            <i class="fas fa-shield-alt text-2xl text-white skill-icon"></i>
+          </div>
+          <p class="font-medium text-white">Network Security</p>
+        </div>
+
+        <div class="skill-card card-glass p-6 rounded-xl text-center transition-transform hover:scale-105">
+          <div class="w-16 h-16 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center">
+            <i class="fas fa-tools text-2xl text-white skill-icon"></i>
+          </div>
+          <p class="font-medium text-white">Hardware Troubleshooting</p>
+        </div>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-xl font-semibold text-white mb-6 flex items-center">
+            <div class="w-6 h-6 gradient-bg rounded mr-2 flex items-center justify-center">
+              <i class="fas fa-code text-xs text-white"></i>
+            </div>
+            Technologies & Tools
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-dark-800 text-sm rounded-full text-gray-300 border border-gray-700">Cisco</span>
+            <span class="px-4 py-2 bg-dark-800 text-sm rounded-full text-gray-300 border border-gray-700">VMware</span>
+            <span class="px-4 py-2 bg-dark-800 text-sm rounded-full text-gray-300 border border-gray-700">Packet
+              Tracer</span>
+            <span class="px-4 py-2 bg-dark-800 text-sm rounded-full text-gray-300 border border-gray-700">HTML</span>
+            <span class="px-4 py-2 bg-dark-800 text-sm rounded-full text-gray-300 border border-gray-700">CSS</span>
+            <span
+              class="px-4 py-2 bg-dark-800 text-sm rounded-full text-gray-300 border border-gray-700">JavaScript</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-white mb-6 flex items-center">
+            <div class="w-6 h-6 gradient-bg rounded mr-2 flex items-center justify-center">
+              <i class="fas fa-certificate text-xs text-white"></i>
+            </div>
+            Certifications
+          </h3>
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center mt-1 mr-3">
+                <i class="fas fa-award text-xs text-white"></i>
+              </div>
+              <div>
+                <p class="text-white font-medium">PKL IN DPR RI PUSTEKINFO</p>
+                <p class="text-gray-400 text-sm">As IT Support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pengalaman Section -->
+  <section id="experience" class="py-20 px-6 md:px-12 bg-dark-800">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-gradient">
+        Professional Experience
+      </h2>
+      <p class="text-lg text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+        My journey in putting knowledge into practice through real-world experiences
+      </p>
+
+      <div class="relative">
+        <!-- Timeline line -->
+        <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-1 gradient-bg transform -translate-x-1/2"></div>
+
+        <div class="space-y-12 relative">
+          <!-- pengalaman-->
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="md:w-1/2 md:pr-12 md:text-right mt-10 md:mt-0">
+              <h3 class="text-xl font-bold text-white">IT Support Intern</h3>
+              <p class="text-gradient font-medium">DPR RI · PUSTEKINFO</p>
+              <p class="text-gray-400">2025</p>
+            </div>
+            <div class="flex justify-center md:justify-start md:w-1/2 md:pl-12">
+              <div class="card-glass p-6 rounded-xl">
+                <div class="absolute w-6 h-6 gradient-bg rounded-full -left-3 md:left-auto md:-right-3 top-6"></div>
+                <h3 class="text-xl font-bold text-white mb-2">IT Support & Network Maintenance</h3>
+                <ul class="text-gray-300 space-y-2 list-disc list-inside">
+                  <li>Performed troubleshooting and repair of network devices</li>
+                  <li>Assisted in network expansion and infrastructure improvements</li>
+                  <li>Conducted regular network equipment checks and configurations</li>
+                  <li>Provided technical support to staff members</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 px-6 md:px-12 bg-dark-900">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-gradient">
+        Featured Projects
+      </h2>
+      <p class="text-lg text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+        A selection of projects that demonstrate my skills and capabilities
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="card-glass rounded-xl overflow-hidden group">
+          <div class="h-48 gradient-bg relative overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-20"
+              style="background-image: url('https://i.pinimg.com/736x/10/ee/98/10ee98130fcb4261135dce02f701518a.jpg')">
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <i class="fas fa-network-wired text-5xl text-white"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Website portofolio</h3>
+            <p class="text-gray-300 mb-4">creating a responsive and interactive portfolio website using html, css, and
+              javascript</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-dark-800 text-xs rounded-full text-gray-300">HTML</span>
+              <span class="px-3 py-1 bg-dark-800 text-xs rounded-full text-gray-300">CSS</span>
+              <span class="px-3 py-1 bg-dark-800 text-xs rounded-full text-gray-300">JS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-glass rounded-xl overflow-hidden group">
+          <div class="h-48 gradient-bg relative overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-20"
+              style="background-image: url('https://i.pinimg.com/736x/2c/10/d7/2c10d7b42203f1498edfe9506e1b503b.jpg')">
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <i class="fas fa-server text-5xl text-white"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Linux Server Setup</h3>
+            <p class="text-gray-300 mb-4">Configured briker server with essential services including voip</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-dark-800 text-xs rounded-full text-gray-300">Briker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6 md:px-12 bg-dark-800">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-gradient">
+        Get In Touch
+      </h2>
+      <p class="text-lg text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+        I'm always open to discussing new opportunities and interesting projects
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        <div class="card-glass p-6 rounded-xl text-center">
+          <div class="w-12 h-12 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center">
+            <i class="fas fa-envelope text-xl text-white"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Email</h3>
+          <p class="text-gray-300">rama.kheshad@gmail.com</p>
+        </div>
+
+        <div class="card-glass p-6 rounded-xl text-center">
+          <div class="w-12 h-12 gradient-bg rounded-full mx-auto mb-4 flex items-center justify-center">
+            <i class="fas fa-map-marker-alt text-xl text-white"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Location</h3>
+          <p class="text-gray-300">Jakarta, Indonesia</p>
+        </div>
+        <div class="text-center">
+          <h3 class="text-xl font-semibold text-white mb-6">Connect with me</h3>
+          <div class="flex justify-center gap-4">
+            <a href="https://www.instagram.com/rama_khesa/"
+              class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="https://x.com/Rama_khesa"
+              class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="https://github.com/Ramakhesa"
+              class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+              <i class="fab fa-github text-xl"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 bg-dark-900 border-t border-gray-800 text-center">
+    <p class="text-gray-400">
+      &copy; 2025 Rama Khesha D. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    // Mobile menu functionality
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    // Toggle mobile menu
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+
+      // Change icon based on menu state
+      const icon = mobileMenuButton.querySelector('i');
+      if (mobileMenu.classList.contains('open')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Close menu when a link is clicked
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        const icon = mobileMenuButton.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+
+    // Simple scroll animation for elements
+    document.addEventListener('DOMContentLoaded', function () {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fade-in');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+      });
+    });
+  </script>
+</body>
+
+</html>
